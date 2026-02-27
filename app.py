@@ -15,18 +15,16 @@ retry =  Retry(total=3, backoff_factor=0.1, status_forcelist=[500, 501, 502, 503
 @app.route("/")
 def main():
     try:
-        return circuit_breaker(call_service) 
+        return "hello world"
     except pybreaker.CircuitBreakerError: #if an error occurs trigger the circuit breaker
         #retry logic when circuit breaker trips
-        session_requests.mount(call_service, HTTPAdapter(max_retries=retry))
+        session_requests.mount("hello world", HTTPAdapter(max_retries=retry))
         return "Service is down"
 
-def call_service(): #example of calling a service
-    response = requests.get("request for API", timeout=2)
-    return response.json()
 
-if __name__ == '__main__':
-    app.run(debug=True)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
 
 
 
